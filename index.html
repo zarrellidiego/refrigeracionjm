@@ -29,8 +29,8 @@
 <style>
 :root{--navy:#081a2c;--navy2:#0d2740;--ice:#7fd4ff;--blue:#1479e6;--orange:#ff7a1a;--wa:#22c55e;--bg:#f4f8fb;--ink:#0b1b2b;--muted:#5b6f82;--line:#e2ebf3}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{max-width:100vw;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.1;letter-spacing:-.02em}
@@ -87,14 +87,14 @@ nav.top.solid{background:rgba(8,26,44,.94);backdrop-filter:blur(12px);box-shadow
 .burger svg{width:28px;height:28px}
 
 /* hero */
-.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;padding:130px 0 90px;background:var(--navy);overflow:hidden}
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;padding:130px 0 90px;background:var(--navy);overflow:hidden}
 .hero-bg{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,26,44,.96) 0%,rgba(8,26,44,.8) 45%,rgba(8,26,44,.3) 100%);z-index:1}
 #snow{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .hero .wrap{position:relative;z-index:3}
 .hero-copy{max-width:680px}
 .hero .tag{color:var(--ice)}
-.hero h1{font-size:clamp(2.6rem,6.6vw,4.9rem);font-weight:800;margin-bottom:24px}
+.hero h1{font-size:clamp(2.15rem,7.4vw,4.9rem);font-weight:800;margin-bottom:24px}
 .hero h1 span.w{display:inline-block;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .ac{color:var(--ice)}
 @keyframes up{to{opacity:1;transform:none}}
@@ -112,7 +112,8 @@ nav.top.solid{background:rgba(8,26,44,.94);backdrop-filter:blur(12px);box-shadow
 @keyframes sc{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(16px)}}
 
 /* marquee */
-.mq{background:var(--orange);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1deg);margin:-14px -10px 0;position:relative;z-index:5}
+.mqw{overflow:hidden;position:relative;z-index:5;margin-top:-14px;padding:10px 0}
+.mq{background:var(--orange);color:#fff;overflow:hidden;padding:16px 0;transform:rotate(-1deg);margin:0 -3%;width:106%}
 .mq-track{display:flex;gap:44px;width:max-content;animation:mq 28s linear infinite;font-family:Sora;font-weight:700;font-size:1.05rem;white-space:nowrap}
 .mq-track span{display:flex;align-items:center;gap:44px}
 .mq-track span::after{content:"✦";opacity:.7}
@@ -303,6 +304,37 @@ footer ul a:hover{color:var(--ice);padding-left:4px}
 @media(max-width:600px){.bento,.steps{grid-template-columns:1fr}.bc.big{grid-column:auto}.proof{gap:22px}.row2{grid-template-columns:1fr}.alt-photos{height:420px}.scroll{display:none}}
 @media(max-width:980px){.fgrid,.who-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.fgrid,.who-grid{grid-template-columns:1fr}.fbot{flex-direction:column;text-align:center}.fcta{padding:30px 26px}.cw{right:12px;bottom:12px}}
+.cw-fab .wi,.cw-fab .lbl{display:none}
+.ph a,footer ul a{overflow-wrap:anywhere}
+.ph a{flex-wrap:wrap}
+@media(max-width:700px){
+  .cw{right:12px;bottom:12px;gap:10px}
+  .cw-fab{width:auto;height:54px;border-radius:99px;padding:0 20px 0 16px;gap:10px;background:linear-gradient(135deg,#2ee27a,#12a84a);display:flex;align-items:center;animation:none;box-shadow:0 10px 26px rgba(18,168,74,.45)}
+  .cw-fab .lm,.cw-fab .wb{display:none}
+  .cw-fab .wi{display:block;width:24px;height:24px;fill:#fff;stroke:none}
+  .cw-fab .lbl{display:block;color:#fff;font-weight:600;font-size:.95rem}
+  .cw-dot{top:-5px;right:-3px;width:20px;height:20px;font-size:.68rem}
+  .cw-card{width:min(270px,calc(100vw - 24px))}
+  .cw-head{padding:10px 12px}
+  .cw-head .lm{width:34px;height:34px}
+  .cw-head b{font-size:.88rem}
+  .cw-body{min-height:0;max-height:none;padding:12px;overflow:visible}
+  .m{font-size:.86rem;padding:9px 12px}
+  .cw-go{display:none}
+  .cw-head small{display:none}
+  .cw-card{cursor:pointer}
+  .cw-body{padding-bottom:14px}
+  #top{width:44px;height:44px;left:12px;bottom:12px}
+  section{overflow-x:clip}
+}
+@media(hover:none){
+  .bc:hover,.st:hover,.wc:hover,.btn:hover,.so a:hover,.ph a:hover{transform:none}
+  .btn:hover::before{transform:translateX(-120%)}
+  .gal button:hover img,.bc.big:hover>img{transform:none}
+  .gal button:hover::after{opacity:0}
+  .wc:hover{background:#fff;color:var(--ink)}.wc:hover p{color:var(--muted)}.wc:hover svg{color:var(--blue)}
+}
+@supports(overflow:clip){html,body{overflow-x:clip}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero h1 span.w,.hero p,.cta,.proof,.hero-card{opacity:1;transform:none}}
 </style>
 </head>
@@ -354,10 +386,10 @@ footer ul a:hover{color:var(--ice);padding-left:4px}
   <div class="scroll"></div>
 </header>
 
-<div class="mq" aria-hidden="true"><div class="mq-track">
+<div class="mqw"><div class="mq" aria-hidden="true"><div class="mq-track">
   <span>Instalación de split</span><span>Service y reparación</span><span>Recarga de gas</span><span>Trabajos en alturas</span><span>Consorcios e industrias</span><span>Todas las marcas</span>
   <span>Instalación de split</span><span>Service y reparación</span><span>Recarga de gas</span><span>Trabajos en alturas</span><span>Consorcios e industrias</span><span>Todas las marcas</span>
-</div></div>
+</div></div></div>
 
 <section id="servicios">
   <div class="wrap">
@@ -587,6 +619,7 @@ footer ul a:hover{color:var(--ice);padding-left:4px}
   <button class="cw-fab" id="cwf" aria-label="Abrir chat">
     <span class="lm"><svg class="i" viewBox="0 0 24 24"><path d="M12 2v20M4.9 7l14.2 10M4.9 17 19.1 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5"/></svg></span>
     <span class="wb"><svg viewBox="0 0 24 24"><use href="#wa"/></svg></span>
+    <svg class="wi" viewBox="0 0 24 24"><use href="#wa"/></svg><span class="lbl">Escribinos</span>
     <span class="cw-dot" id="cwd">1</span>
   </button>
 </div>
@@ -606,7 +639,7 @@ function onScroll(){
   bar.style.width=(h>0?y/h*100:0)+'%';
   nav.classList.toggle('solid',y>40);
   top_.classList.toggle('on',y>600);
-  if(y<innerHeight*1.2)hbg.style.transform='translateY('+(y*.18)+'px)';
+  if(innerWidth>980&&y<innerHeight*1.2)hbg.style.transform='translateY('+(y*.18)+'px)';
 }
 onScroll();addEventListener('scroll',onScroll,{passive:true});
 top_.onclick=()=>scrollTo({top:0,behavior:'smooth'});
@@ -620,7 +653,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const c=document.getElementById('snow'),x=c.getContext('2d');let W,H,ps=[];
   function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;ps=Array.from({length:Math.min(70,Math.floor(W/20))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.4+.8,v:Math.random()*.7+.25,d:Math.random()*Math.PI*2}))}
-  size();addEventListener('resize',size);
+  size();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;size()}});
   (function loop(){x.clearRect(0,0,W,H);x.fillStyle='rgba(200,235,255,.75)';
     ps.forEach(p=>{p.y+=p.v;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>H){p.y=-5;p.x=Math.random()*W}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()});
     requestAnimationFrame(loop)})();
@@ -640,16 +673,18 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 (function(){
   const card=document.getElementById('cwc'),body=document.getElementById('cwb'),fab=document.getElementById('cwf'),dot=document.getElementById('cwd');
   let started=false;
-  const msgs=['Hola 👋 Somos Refrigeración JM.','¿Necesitás instalar, reparar o hacerle service a tu aire acondicionado?','Escribinos y te pasamos presupuesto sin cargo.'];
+  const mob=matchMedia('(max-width:700px)').matches;
+  const msgs=mob?['Hola 👋 Somos Refrigeración JM.','¿Necesitás un presupuesto? Escribinos y te respondemos.']:['Hola 👋 Somos Refrigeración JM.','¿Necesitás instalar, reparar o hacerle service a tu aire acondicionado?','Escribinos y te pasamos presupuesto sin cargo.'];
   function add(t){const d=document.createElement('div');d.className='m';d.textContent=t;body.appendChild(d);requestAnimationFrame(()=>d.classList.add('in'));body.scrollTop=body.scrollHeight}
   function typing(){const d=document.createElement('div');d.className='m ty in';d.innerHTML='<i></i><i></i><i></i>';body.appendChild(d);body.scrollTop=body.scrollHeight;return d}
-  function play(){if(started)return;started=true;let t=300;msgs.forEach(m=>{setTimeout(()=>{const ty=typing();setTimeout(()=>{ty.remove();add(m)},900)},t);t+=1800})}
+  function play(){if(started)return;started=true;let t=300;msgs.forEach(m=>{setTimeout(()=>{const ty=typing();setTimeout(()=>{ty.remove();add(m)},900)},t);t+=1800});if(mob)setTimeout(close,t+4500)}
   function open(){card.classList.add('on');dot.style.display='none';play()}
   function close(){card.classList.remove('on');try{sessionStorage.setItem('cwx','1')}catch(e){}}
   fab.onclick=()=>card.classList.contains('on')?close():open();
-  document.getElementById('cwx').onclick=close;
+  document.getElementById('cwx').onclick=e=>{e.stopPropagation();close()};
+  if(mob)card.addEventListener('click',()=>window.open('https://api.whatsapp.com/send?phone=5491163559714&text='+encodeURIComponent('Hola, quiero pedir un presupuesto'),'_blank'));
   let closed=false;try{closed=sessionStorage.getItem('cwx')==='1'}catch(e){}
-  if(!closed)setTimeout(open,3500);
+  if(!closed)setTimeout(open,mob?4500:3500);
 })();
 
 /* menú activo */
